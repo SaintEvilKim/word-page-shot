@@ -50,7 +50,7 @@ Python으로 만들고, Word 창 자체를 `PrintWindow`로 떠서 다른 창이
 
 ## 저작권 · 라이선스
 
-**저작권 © 2026 SaintEvilKim (기계쟁이). All rights reserved. / 모든 권리 보유.**
+**저작권 © 2026 Jihyun Kim (김지현). All rights reserved. / 모든 권리 보유.**
 
 이 프로그램과 마스코트·디자인·페이지의 저작권은 전부 제작자에게 있습니다.
 
