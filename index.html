@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>워드 페이지 캡처 · 출력 안 되는 워드, 한 장씩 사진으로</title>
+<meta name="description" content="출력이 막힌 Word 문서를 한 장씩 깨끗한 이미지로 저장해 주는 무료 윈도우 프로그램." />
+<link rel="icon" href="mascot.png" />
+<!-- 오픈그래프(인스타·카톡 공유 미리보기) -->
+<meta property="og:title" content="워드 페이지 캡처" />
+<meta property="og:description" content="출력 안 되는 워드, 한 장씩 사진으로 찍어드려요." />
+<meta property="og:image" content="mascot.png" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+<style>
+  :root{
+    --coral:#FF7A59; --coral-d:#FF6242; --cream:#FFF6F0; --mint:#2EC4B6;
+    --text:#2B2B2B; --muted:#8A807A; --card:#FFFFFF; --line:#F1E6DE;
+    --blush:#FFD9CC;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Gmarket Sans','Pretendard',-apple-system,'Malgun Gothic',sans-serif;
+    color:var(--text); background:var(--cream); line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:960px;margin:0 auto;padding:0 22px}
+  a{color:inherit}
+
+  /* 히어로 */
+  .hero{
+    text-align:center; padding:64px 22px 40px;
+    background:radial-gradient(120% 90% at 50% 0%, #FFFFFF 0%, var(--cream) 60%);
+  }
+  .hero img.mascot{width:150px;height:150px;filter:drop-shadow(0 12px 22px rgba(255,98,66,.22))}
+  .hero h1{font-size:40px;font-weight:800;margin:14px 0 6px;letter-spacing:-.5px}
+  .hero .tag{font-size:19px;color:var(--muted);margin-bottom:8px}
+  .hero .sub{font-size:14px;color:var(--muted);margin-bottom:28px}
+
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;
+    background:var(--coral);color:#fff;font-weight:700;font-size:19px;
+    padding:16px 34px;border-radius:16px;text-decoration:none;border:none;cursor:pointer;
+    box-shadow:0 10px 24px rgba(255,98,66,.32);transition:transform .12s, box-shadow .12s, background .12s;
+  }
+  .btn:hover{background:var(--coral-d);transform:translateY(-2px);box-shadow:0 14px 30px rgba(255,98,66,.4)}
+  .btn .ico{font-size:22px}
+  .meta{margin-top:12px;font-size:13px;color:var(--muted)}
+
+  /* 스크린샷 */
+  .shot{display:flex;justify-content:center;padding:10px 22px 50px}
+  .shot img{
+    width:100%;max-width:440px;border-radius:18px;
+    box-shadow:0 18px 50px rgba(120,80,60,.18);border:1px solid var(--line);
+  }
+
+  /* 섹션 공통 */
+  section{padding:48px 0}
+  .stitle{text-align:center;font-size:27px;font-weight:800;margin-bottom:8px}
+  .sdesc{text-align:center;color:var(--muted);margin-bottom:34px;font-size:15px}
+
+  /* 기능 카드 */
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .card{background:var(--card);border-radius:20px;padding:28px 22px;border:1px solid var(--line);
+    box-shadow:0 6px 18px rgba(120,80,60,.06)}
+  .card .emo{font-size:34px}
+  .card h3{font-size:18px;font-weight:700;margin:12px 0 6px}
+  .card p{font-size:14px;color:var(--muted)}
+
+  /* 사용법 */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .step{text-align:center;padding:10px}
+  .step .n{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;
+    border-radius:50%;background:var(--coral);color:#fff;font-weight:800;font-size:20px;margin-bottom:12px}
+  .step h3{font-size:17px;font-weight:700;margin-bottom:4px}
+  .step p{font-size:14px;color:var(--muted)}
+
+  /* 안내 박스 */
+  .notice{background:#FFF4EC;border:1px solid var(--blush);border-radius:18px;padding:24px 26px;margin-top:10px}
+  .notice h3{font-size:16px;font-weight:700;margin-bottom:10px;color:var(--coral-d)}
+  .notice ul{list-style:none;font-size:14px;color:#6b625c}
+  .notice li{padding:6px 0 6px 22px;position:relative}
+  .notice li::before{content:'›';position:absolute;left:4px;color:var(--coral);font-weight:800}
+
+  /* 하단 CTA */
+  .cta{text-align:center;background:linear-gradient(180deg,#fff,var(--cream));border-radius:24px;
+    padding:46px 22px;border:1px solid var(--line);margin:20px 0}
+  .cta h2{font-size:26px;font-weight:800;margin-bottom:18px}
+
+  footer{text-align:center;padding:34px 22px 50px;color:var(--muted);font-size:13px}
+  footer a{color:var(--coral);text-decoration:none;font-weight:600}
+
+  @media (max-width:720px){
+    .hero h1{font-size:32px}.cards,.steps{grid-template-columns:1fr}
+    .hero .tag{font-size:17px}
+  }
+</style>
+</head>
+<body>
+
+  <header class="hero">
+    <img class="mascot" src="mascot.png" alt="워드 페이지 캡처 마스코트" />
+    <h1>워드 페이지 캡처</h1>
+    <p class="tag">출력 안 되는 워드, 한 장씩 사진으로 찍어드려요</p>
+    <p class="sub">설치 필요 없음 · 완전 무료 · Windows 10/11</p>
+    <a class="btn" href="https://github.com/SaintEvilKim/word-page-shot/releases/latest/download/word-page-shot.zip" download>
+      <span class="ico">⬇️</span> 다운로드 (무료)
+    </a>
+    <p class="meta">압축 파일(zip) · 약 31MB · 받은 뒤 압축을 풀고 <b>워드페이지캡처.exe</b> 더블클릭</p>
+  </header>
+
+  <div class="shot">
+    <img src="app.png" alt="워드 페이지 캡처 앱 화면" />
+  </div>
+
+  <section class="wrap">
+    <h2 class="stitle">이럴 때 딱이에요</h2>
+    <p class="sdesc">인쇄가 막혀 있어도, PDF로 못 바꿔도 괜찮아요.</p>
+    <div class="cards">
+      <div class="card">
+        <div class="emo">📄</div>
+        <h3>파일 안 열어도 돼요</h3>
+        <p>이미 Word에서 열어 둔 문서에 그대로 붙어서 캡처해요. 프로그램이 파일을 건드리지 않아요.</p>
+      </div>
+      <div class="card">
+        <div class="emo">🖼️</div>
+        <h3>화면 그대로 한 장씩</h3>
+        <p>PDF 변환이나 인쇄 없이, 보이는 페이지를 그대로 깨끗한 PNG 이미지로 저장해요.</p>
+      </div>
+      <div class="card">
+        <div class="emo">📂</div>
+        <h3>바탕화면에 자동 저장</h3>
+        <p>문서 이름으로 폴더를 만들어 한 장씩 번호대로 저장하고, 끝나면 폴더를 열어줘요.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <h2 class="stitle">쓰는 법</h2>
+    <p class="sdesc">세 번이면 끝나요.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="n">1</div>
+        <h3>Word 문서 열기</h3>
+        <p>캡처하고 싶은 문서를 Word에서 평소처럼 열어요.</p>
+      </div>
+      <div class="step">
+        <div class="n">2</div>
+        <h3>프로그램 실행</h3>
+        <p>워드페이지캡처.exe를 더블클릭하면 문서를 자동으로 찾아요.</p>
+      </div>
+      <div class="step">
+        <div class="n">3</div>
+        <h3>찍어줘! 누르기</h3>
+        <p>버튼 한 번이면 모든 페이지가 이미지로 저장돼요.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="notice">
+      <h3>⚠️ 다운로드할 때 참고하세요</h3>
+      <ul>
+        <li>처음 실행하면 Windows가 <b>"Windows의 PC 보호"</b> 창을 띄울 수 있어요. 개발자 서명이 없는 개인 프로그램이라 그래요. <b>추가 정보 → 실행</b>을 누르면 됩니다.</li>
+        <li>간혹 백신이 낯선 프로그램으로 인식할 수 있어요. 광고·수집 기능이 전혀 없는 캡처 전용 프로그램이에요.</li>
+        <li>Microsoft Word가 설치된 Windows에서 동작해요.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="cta">
+      <h2>지금 받아서 바로 써보세요</h2>
+      <a class="btn" href="https://github.com/SaintEvilKim/word-page-shot/releases/latest/download/word-page-shot.zip" download>
+        <span class="ico">⬇️</span> 다운로드 (무료)
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    made by <b>기계쟁이</b> · AI 성장기<br />
+    <!-- 깃허브 저장소 주소로 바꾸세요 -->
+    <a href="https://github.com/SaintEvilKim/word-page-shot">GitHub에서 보기</a>
+  </footer>
+
+</body>
+</html>

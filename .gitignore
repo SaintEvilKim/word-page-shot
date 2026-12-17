@@ -1,0 +1,5 @@
+repo/
+build_tmp/
+build_dist/
+*.spec
+__pycache__/
