@@ -8,7 +8,11 @@
 
 설치 필요 없음 · 완전 무료 · Windows 10/11
 
-**[⬇️ 지금 다운로드 (무료)](https://github.com/SaintEvilKim/word-page-shot/releases/latest/download/word-page-shot.zip)**
+**내려받기를 잠시 멈췄습니다.** 2026년 12월 31일 바이러스토탈에서 실행 파일을 압축해 검사했더니, 결과를 낸 백신 59개 중 1개(Bkav)가 악성으로 표시했습니다. 잘못 잡은 것인지 확인하고 있습니다.<br>
+이미 받으셨다면 확인이 끝날 때까지 실행하지 말아 주세요. v1.0.0과 v1.0.1 모두 해당합니다. 결과는 이곳에 적겠습니다. [검사 결과](https://www.virustotal.com/gui/file/256dd3d018d2fda091e937a12dbd8c9f4e29ed69773983b59b6007c63fdd4068)
+
+**Downloads are paused.** On December 31, 2026, we scanned a compressed copy of the executable on VirusTotal, and 1 of the 59 antivirus engines that returned a result (Bkav) flagged it as malicious. We are checking whether this is a false positive.<br>
+If you already downloaded v1.0.0 or v1.0.1, please don't run it until we post the result here. [Scan result](https://www.virustotal.com/gui/file/256dd3d018d2fda091e937a12dbd8c9f4e29ed69773983b59b6007c63fdd4068)
 
 <br/>
 
@@ -34,7 +38,6 @@ Word 문서가 **인쇄도 안 되고, PDF로도 못 바꿀 때**, 각 페이지
 
 ## 다운로드할 때 참고하세요
 
-- 처음 실행하면 Windows가 **"Windows의 PC 보호"** 창을 띄울 수 있어요. 개발자 서명이 없는 개인 프로그램이라 그래요. **추가 정보 → 실행**을 누르면 됩니다.
 - 간혹 백신이 낯선 프로그램으로 인식할 수 있어요. 광고·수집 기능이 전혀 없는 캡처 전용 프로그램이에요.
 - Microsoft Word가 설치된 Windows에서 동작해요.
 
