@@ -8,11 +8,13 @@
 
 설치 필요 없음 · 완전 무료 · Windows 10/11
 
-**내려받기를 잠시 멈췄습니다.** 2026년 12월 31일 바이러스토탈에서 실행 파일을 압축해 검사했더니, 결과를 낸 백신 59개 중 1개(Bkav)가 악성으로 표시했습니다. 잘못 잡은 것인지 확인하고 있습니다.<br>
-이미 받으셨다면 확인이 끝날 때까지 실행하지 말아 주세요. v1.0.0과 v1.0.1 모두 해당합니다. 결과는 이곳에 적겠습니다. [검사 결과](https://www.virustotal.com/gui/file/256dd3d018d2fda091e937a12dbd8c9f4e29ed69773983b59b6007c63fdd4068)
+**[⬇️ 다운로드 (무료)](https://github.com/SaintEvilKim/word-page-shot/releases/latest/download/word-page-shot.zip)**
 
-**Downloads are paused.** On December 31, 2026, we scanned a compressed copy of the executable on VirusTotal, and 1 of the 59 antivirus engines that returned a result (Bkav) flagged it as malicious. We are checking whether this is a false positive.<br>
-If you already downloaded v1.0.0 or v1.0.1, please don't run it until we post the result here. [Scan result](https://www.virustotal.com/gui/file/256dd3d018d2fda091e937a12dbd8c9f4e29ed69773983b59b6007c63fdd4068)
+**백신 확인 중입니다.** 2026년 12월 31일 바이러스토탈에서 실행 파일을 압축해 검사했더니, 결과를 낸 백신 59개 중 1개(Bkav)가 악성으로 표시했습니다.<br>
+잘못 잡은 것인지 확인하고 있으니, 검사 결과를 보고 받을지 정해 주세요. 결과가 나오면 이곳에 적고, 필요하면 고친 버전으로 바꾸겠습니다. [검사 결과](https://www.virustotal.com/gui/file/256dd3d018d2fda091e937a12dbd8c9f4e29ed69773983b59b6007c63fdd4068)
+
+**Antivirus check in progress.** On December 31, 2026, we scanned a compressed copy of the executable on VirusTotal, and 1 of the 59 antivirus engines that returned a result (Bkav) flagged it as malicious.<br>
+We are checking whether this is a false positive. Please look at the scan result before deciding to download. We will post the outcome here and replace the file if needed. [Scan result](https://www.virustotal.com/gui/file/256dd3d018d2fda091e937a12dbd8c9f4e29ed69773983b59b6007c63fdd4068)
 
 <br/>
 
